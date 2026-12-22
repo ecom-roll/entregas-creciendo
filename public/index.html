@@ -1,0 +1,383 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Entrega galería megababy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: hoja de proyecto. Resumen arriba, una fila por imagen (imagen | copy | por qué), pedidos al final. Paleta del Brand Guide de Mega Baby. */
+:root{
+  --bg:#f6f4f0; --surface:#ffffff; --ink:#25282a; --mute:#6c6a64; --line:#e4e0d8;
+  --greige:#e9e4da; --accent:#5b6770;
+  --ok:#2f7a4b; --ok-bg:#e6f2ea; --warn:#9a5b00; --warn-bg:#fbf0dc; --miss:#b3261e; --miss-bg:#fbe9e7;
+  --display:"Quicksand",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b1d1e; --surface:#24272a; --ink:#ecebe7; --mute:#a5a29b; --line:#383c40;
+  --greige:#2f3235; --accent:#a9b6bf;
+  --ok:#7fc79a; --ok-bg:#1f3327; --warn:#e7b15c; --warn-bg:#3a2e17; --miss:#f08b82; --miss-bg:#3d2220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1d1e; --surface:#24272a; --ink:#ecebe7; --mute:#a5a29b; --line:#383c40;
+  --greige:#2f3235; --accent:#a9b6bf;
+  --ok:#7fc79a; --ok-bg:#1f3327; --warn:#e7b15c; --warn-bg:#3a2e17; --miss:#f08b82; --miss-bg:#3d2220; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:18px;font-weight:700}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lead{color:var(--mute);margin:8px 0 0;max-width:68ch}
+header{display:grid;gap:20px;margin-bottom:28px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:13px}
+.bar{height:8px;background:var(--greige);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:66.6%;background:var(--ok)}
+.strip{display:flex;flex-wrap:wrap;gap:6px}
+.strip a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 9px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.d-ok{background:var(--ok)}.d-warn{background:var(--warn)}.d-miss{background:var(--miss)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+.panel p{margin:0 0 8px;max-width:75ch}.panel p:last-child{margin:0}
+.how{display:flex;gap:12px;align-items:flex-start;background:var(--greige);border-radius:12px;padding:12px 16px;margin-bottom:22px;font-size:14px}
+.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}
+.thesis div{min-width:0}
+.thesis h3{font-size:15px;margin-bottom:4px}
+.thesis p{font-size:14px;color:var(--mute)}
+q{font-style:italic;quotes:"\201C" "\201D"}
+.slot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;scroll-margin-top:16px}
+@media(max-width:800px){.slot{grid-template-columns:1fr}}
+.slot.missing{border:2px solid var(--miss)}
+.media{display:grid;gap:10px;align-content:start}
+.media img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.ph{aspect-ratio:1;max-width:100%;border:2px dashed var(--miss);border-radius:10px;background:var(--miss-bg);display:grid;place-content:center;gap:8px;text-align:center;padding:18px}
+.ph strong{font:700 15px/1.3 var(--display);color:var(--miss)}
+.ph .h1{font:700 22px/1.15 var(--display);color:var(--ink)}
+.ph .h2{font-size:13px;color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.num{font:700 13px/1 var(--display);background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 10px}
+.pill{font:600 12px/1 var(--body);border-radius:99px;padding:6px 10px;margin-left:auto}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-miss{background:var(--miss-bg);color:var(--miss)}
+.q{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.copy{background:var(--greige);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.copy .h1{font:700 19px/1.25 var(--display)}
+.copy .h2{font-size:14px;margin-top:2px}
+.why{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:10px}
+.why li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.tag{font:600 11px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:5px 7px;white-space:nowrap;color:var(--accent)}
+.note{margin-top:14px;background:var(--warn-bg);color:var(--ink);border-radius:8px;padding:9px 12px;font-size:13px}
+.note.client{background:var(--miss-bg);border:1px solid var(--miss)}
+.note.client b{color:var(--miss);display:block;font:700 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.need{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.need h4{margin:0 0 8px;font:700 14px/1.2 var(--display);color:var(--miss)}
+.need ul{margin:0;padding-left:18px;font-size:14px}.need li{margin-bottom:4px}
+.cbtn{margin-top:14px;justify-self:start;font:600 13px/1 var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.cbtn:hover{border-color:var(--accent)}
+.cbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px}
+.refs figure{margin:0}.refs img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.refs figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tw{overflow-x:auto}
+td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+.check{display:inline-block;width:14px;height:14px;border:1.5px solid var(--mute);border-radius:4px;vertical-align:-2px;margin-right:6px}
+footer{color:var(--mute);font-size:12px;margin-top:28px}
+@media (prefers-reduced-motion:no-preference){.strip a,.cbtn{transition:border-color .15s}}
+
+.cm{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.cm h4{margin:0 0 10px;font:700 14px/1.2 var(--display)}
+.cm-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.cm-list li{background:var(--greige);border-radius:10px;padding:9px 12px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.cm-list .who{font-weight:600}.cm-list .when{color:var(--mute);font-size:12px;margin-left:6px}
+.cm-list .txt{margin-top:2px;white-space:pre-wrap}
+.cm-list .cm-empty{background:transparent;padding:0;color:var(--mute)}
+.cm-form{display:grid;gap:8px}
+.cm-form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.cm-form input,.cm-form textarea{font:15px/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.cm-form input:focus-visible,.cm-form textarea:focus-visible,.cm-form button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cm-form button{justify-self:start;font:600 14px/1 var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.cm-form button[disabled]{opacity:.6;cursor:default}
+.cm-status{font-size:13px;color:var(--mute)}
+</style></head><body>
+
+<style>
+.mains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.mains{grid-template-columns:1fr}}
+.mains figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.mains img{width:100%;display:block}
+.mains figcaption{font:600 13px/1.3 var(--body);color:#25282a;margin-top:6px;text-align:center}
+.slot.wide{grid-template-columns:1fr}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp td,.cmp th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td:last-child{background:var(--ok-bg)}
+</style>
+
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">megababy · Triciclo YT-072 gris · Amazon US</div>
+    <h1>Galería del listing: entrega completa</h1>
+    <p class="lead">6 de noviembre de 2026. Las 9 imágenes de la galería, con 3 opciones de imagen principal, y por qué cada una dice lo que dice.</p>
+  </div>
+  <div class="summary">
+    <div class="stat"><b>9 de 9</b><span>imágenes diseñadas (falta confirmar medidas)</span><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="stat"><b>3</b><span>opciones de imagen principal para elegir</span></div>
+    <div class="stat"><b>0</b><span>de los 6 competidores muestran el test de laboratorio en la galería</span></div>
+    <div class="stat"><b>14</b><span>características resumidas en la última imagen</span></div>
+  </div>
+  <nav class="strip" aria-label="Imágenes">
+    <a href="#slot1"><span class="dot d-warn"></span>1 Main (elegir)</a>
+    <a href="#slot2"><span class="dot d-ok"></span>2 You steer</a>
+    <a href="#slot3"><span class="dot d-ok"></span>3 Seguridad</a>
+    <a href="#slot4"><span class="dot d-ok"></span>4 Push or Pedal</a>
+    <a href="#slot5"><span class="dot d-ok"></span>5 Cara a cara</a>
+    <a href="#slot6"><span class="dot d-ok"></span>6 Paseo</a>
+    <a href="#slot7"><span class="dot d-ok"></span>7 Apoyapiés</a>
+    <a href="#slot8"><span class="dot d-ok"></span>8 Limpieza</a>
+    <a href="#slot9"><span class="dot d-miss"></span>9 Medidas y caja</a>
+    <a href="#competencia"><span class="dot d-ok"></span>Vs competencia</a>
+  </nav>
+</header>
+
+<div class="how" id="how"><span><b>Comentarios:</b> debajo de cada imagen hay una caja para dejar comentarios. Escribí tu nombre y tu comentario: queda guardado y lo ve todo el equipo con este mismo link.</span></div>
+
+<section class="panel">
+  <div class="eyebrow">La estrategia en una mirada</div>
+  <h2 style="margin-top:6px">La seguridad del chico, para la tranquilidad de los padres</h2>
+  <div class="thesis">
+    <div><h3>A quién le hablamos</h3><p>A la mamá cuyo hijo de 1 a 3 años ya no quiere ir en el cochecito y todavía no pedalea. En sus palabras: <q>WORTH IT, especially if toddler hates a stroller</q>. El segundo comprador son los abuelos que lo regalan para el primer cumpleaños.</p></div>
+    <div><h3>Qué duda decide la compra</h3><p>Le preguntamos a Alexa for Shopping qué frena la compra en los dos líderes (JMMD y EOOWOY). La duda madre es que la manija del adulto maneje y no se afloje. La siguen que le quede chico al nene y si se pliega.</p></div>
+    <div><h3>Qué hacemos distinto</h3><p>5 de 6 competidores usan la segunda imagen para una rueda de modos ("8-in-1"). Nosotros la usamos para responder la duda madre, y somos los únicos que muestran el test de laboratorio en la galería.</p></div>
+  </div>
+</section>
+
+<!-- SLOT 1 -->
+<section class="slot wide" id="slot1" data-comment-target>
+  <div>
+    <div class="top"><span class="num">Slot 1</span><h3>Main image: 3 opciones</h3><span class="pill p-warn">Para elegir</span></div>
+    <p class="q">Duda que responde: ¿qué es? Es la imagen que decide el click en los resultados de búsqueda.</p>
+    <div class="mains">
+      <figure><img src="img/m1.png" alt="Opción A: nene en el triciclo"><figcaption>Opción A · Nene</figcaption></figure>
+      <figure><img src="img/m2.png" alt="Opción B: nena con muñeca y conejo"><figcaption>Opción B · Nena</figcaption></figure>
+      <figure><img src="img/m3.png" alt="Opción C: nena en dos ángulos"><figcaption>Opción C · Nena, dos ángulos</figcaption></figure>
+    </div>
+    <ul class="why" style="margin-top:16px">
+      <li><span class="tag">Competencia</span><span>Varios competidores le suman miniaturas de modos encima a la imagen principal. Las nuestras van limpias, con la capota, la manija del adulto y los dos canastos a la vista.</span></li>
+      <li><span class="tag">Avatar</span><span>Un chico feliz, con casco y arnés, transmite la tesis de la marca desde el primer click: seguro y divertido.</span></li>
+      <li><span class="tag">Para decidir</span><span>A muestra el producto más limpio. B suma calidez y muestra los canastos en uso. C muestra el triciclo de frente y de costado.</span></li>
+    </ul>
+    <div class="note" style="background:var(--greige)">Dejen en los comentarios qué opción prefieren.</div>
+    <div class="cm" data-slot="1"><h4>Comentarios sobre la imagen 1</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 2 -->
+<section class="slot" id="slot2" data-comment-target>
+  <div class="media"><img src="img/s2.png" alt="Slot 2: You steer. They have fun."></div>
+  <div>
+    <div class="top"><span class="num">Slot 2</span><h3>Los beneficios principales + Safety-tested</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿la manija maneja de verdad? ¿Es seguro? ¿Le va a quedar chico?</p>
+    <div class="copy"><div class="h1">You steer. They have fun.</div><div class="h2">Ages 1–5 · Up to 66 lb · Handle steers the front wheel · Safety-tested: Third-party lab · ASTM F833 · CPSIA</div></div>
+    <ul class="why">
+      <li><span class="tag">Alexa for Shopping</span><span>En EOOWOY, Alexa atribuye el 70% de lo negativo a la manija del adulto y aparecen quejas de ruedas que no siguen a la manija. Por eso mostramos de cerca la conexión de la manija con la rueda delantera: se ve que maneja de verdad.</span></li>
+      <li><span class="tag">Alexa for Shopping</span><span>En JMMD, el 80% de lo negativo es <q>size runs small</q>. Las 66 lb de peso máximo responden eso y son las más altas del set: solo EOOWOY muestra peso, y es 55 lb.</span></li>
+      <li><span class="tag">Nadie lo muestra</span><span>Ninguno de los 6 competidores muestra certificados en la galería. El sello sale del reporte de laboratorio (ASTM F833, CPSIA).</span></li>
+      <li><span class="tag">Competencia</span><span>5 de 6 usan esta posición, la más vista después de la Main, para una rueda de modos que hay que descifrar.</span></li>
+    </ul>
+    <div class="cm" data-slot="2"><h4>Comentarios sobre la imagen 2</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 3 -->
+<section class="slot" id="slot3" data-comment-target>
+  <div class="media"><img src="img/s3.png" alt="Slot 3: Buckled in. Braked when you stop."></div>
+  <div>
+    <div class="top"><span class="num">Slot 3</span><h3>Arnés, barra y frenos</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿el arnés aguanta? ¿Se queda quieto cuando paro?</p>
+    <div class="copy"><div class="h1">Buckled in. Braked when you stop.</div><div class="h2">Adjustable 3-point harness · Padded front bar · Brakes hold it still</div></div>
+    <ul class="why">
+      <li><span class="tag">Alexa for Shopping</span><span>Entre las 5 dudas de EOOWOY está el arnés: <q>the safety belt connector came clean off</q>. Mostramos el broche de cerca y a la mamá ajustándolo.</span></li>
+      <li><span class="tag">Reseñas</span><span>Kinder King: <q>there is no brake, so it can be dangerous to let go when stopping</q>. El titular responde justo eso, y la foto muestra el freno trasero en uso.</span></li>
+      <li><span class="tag">Nadie lo muestra</span><span>Ningún competidor muestra a un adulto ajustando el arnés. Hablan de seguridad con "thickened steel frame vs others" o con listas de iconos.</span></li>
+    </ul>
+    <div class="cm" data-slot="3"><h4>Comentarios sobre la imagen 3</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 4 -->
+<section class="slot" id="slot4" data-comment-target>
+  <div class="media"><img src="img/s4.png" alt="Slot 4: 2-in-1: Push or Pedal"></div>
+  <div>
+    <div class="top"><span class="num">Slot 4</span><h3>Dos formas de usarlo</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿es un triciclo o me reemplaza el cochecito? ¿Cuánto tiempo le va a servir?</p>
+    <div class="copy"><div class="h1">2-in-1: Push or Pedal</div><div class="h2">You steer from behind · They pedal or rest their feet | They steer on their own · They pedal at their pace</div></div>
+    <ul class="why">
+      <li><span class="tag">Alexa for Shopping</span><span>"¿Es triciclo o reemplazo del cochecito?" es una de las dudas que Alexa detecta en EOOWOY. La imagen responde las dos cosas a la vez: hoy lo empujás vos, después maneja solo.</span></li>
+      <li><span class="tag">Competencia</span><span>Los competidores muestran 7 u 8 modos en un diagrama difícil de leer. Nosotros mostramos solo los 2 que importan, con fotos reales y cuatro frases cortas.</span></li>
+      <li><span class="tag">Estrategia</span><span>Es la última posición que ve casi todo el mundo: la mayoría no pasa de la cuarta imagen. Por eso cierra el bloque principal con el valor a largo plazo.</span></li>
+    </ul>
+    <div class="cm" data-slot="4"><h4>Comentarios sobre la imagen 4</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 5 -->
+<section class="slot" id="slot5" data-comment-target>
+  <div class="media"><img src="img/s5.png" alt="Slot 5: Face you / Explore ahead"></div>
+  <div>
+    <div class="top"><span class="num">Slot 5</span><h3>Cara a cara</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿lo puedo ver mientras andamos? ¿Puede descansar?</p>
+    <div class="copy"><div class="h1">Face you · Explore ahead</div><div class="h2">Seat turns to face you · Backrest adjusts · Foot support when facing you · Reclining backrest for restful rides</div></div>
+    <ul class="why">
+      <li><span class="tag">Alexa for Shopping</span><span>Alexa nombra el cara a cara (<q>bonding</q>) como una de las razones para elegir triciclo en vez de cochecito.</span></li>
+      <li><span class="tag">Competencia</span><span>5 de 6 lo muestran con diagramas de flechas de 360°. Nosotros mostramos las dos posiciones y lo que cambia para el chico: dónde apoya los pies y cómo descansa.</span></li>
+      <li><span class="tag">Avatar</span><span>El respaldo reclinable responde un momento real del paseo: el chico que se duerme a mitad de camino.</span></li>
+    </ul>
+    <div class="cm" data-slot="5"><h4>Comentarios sobre la imagen 5</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 6 -->
+<section class="slot" id="slot6" data-comment-target>
+  <div class="media"><img src="img/s6.png" alt="Slot 6: Shade above. Essentials along."></div>
+  <div>
+    <div class="top"><span class="num">Slot 6</span><h3>Todo para el paseo</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿qué trae para salir?</p>
+    <div class="copy"><div class="h1">Shade above. Essentials along.</div><div class="h2">Adjustable, foldable canopy · Built-in cup holder · Front storage basket · Rear storage basket</div></div>
+    <ul class="why">
+      <li><span class="tag">Brief</span><span>Es el "todo a mano" que pide el brief: capota, dos canastos y portavasos.</span></li>
+      <li><span class="tag">Competencia</span><span>Los competidores lo muestran como iconos sueltos. La escena del papá cargando el canasto lo vuelve un momento real del paseo, y cada etiqueta apunta a su pieza.</span></li>
+    </ul>
+    <div class="cm" data-slot="6"><h4>Comentarios sobre la imagen 6</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 7 -->
+<section class="slot" id="slot7" data-comment-target>
+  <div class="media"><img src="img/s7.png" alt="Slot 7: Little feet take a break"></div>
+  <div>
+    <div class="top"><span class="num">Slot 7</span><h3>Cuando no pedalea</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿y si todavía no pedalea? ¿Dónde pone los pies?</p>
+    <div class="copy"><div class="h1">Little feet take a break</div><div class="h2">Feet on the footrests while you push · Footrests fold away · Pedals turn with the front wheel and cannot be disengaged</div></div>
+    <ul class="why">
+      <li><span class="tag">Brief</span><span>Responde el problema que nombra el brief: el chico que ya no quiere cochecito pero todavía no pedalea.</span></li>
+      <li><span class="tag">Reseñas</span><span>Decimos de frente que los pedales giran con la rueda. Así nadie compra esperando otra cosa, que es lo que termina en reseñas de una estrella. Y mostramos la solución: los pies van en el apoyapiés.</span></li>
+      <li><span class="tag">Competencia</span><span>RIDYEE lo explica con un diagrama técnico (<q>front pedal clutch</q>). Nosotros lo contamos desde el chico, con la mamá empujando.</span></li>
+    </ul>
+    <div class="cm" data-slot="7"><h4>Comentarios sobre la imagen 7</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 8 -->
+<section class="slot" id="slot8" data-comment-target>
+  <div class="media"><img src="img/s8.png" alt="Slot 8: Fresh seat. Next adventure."></div>
+  <div>
+    <div class="top"><span class="num">Slot 8</span><h3>Limpieza</h3><span class="pill p-ok">Lista</span></div>
+    <p class="q">Duda que responde: ¿se lava?</p>
+    <div class="copy"><div class="h1">Fresh seat. Next adventure.</div><div class="h2">Padding comes off. Into the washer.</div></div>
+    <ul class="why">
+      <li><span class="tag">Nadie lo muestra</span><span>Ningún competidor muestra en imagen que la funda se lava. KRIDDO es el único que lo destaca en el texto, y sus compradores lo valoran.</span></li>
+      <li><span class="tag">Avatar</span><span>Con un chico de 1 a 5 años, snacks y derrames son parte de cada paseo. Mostramos la funda entera fuera del triciclo, en la mano: se entiende sin leer.</span></li>
+    </ul>
+    <div class="cm" data-slot="8"><h4>Comentarios sobre la imagen 8</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<!-- SLOT 9 -->
+<section class="slot" id="slot9" data-comment-target>
+  <div class="media"><img src="img/s9.png" alt="Slot 9: Sized for little adventures"></div>
+  <div>
+    <div class="top"><span class="num">Slot 9</span><h3>Medidas, características y caja</h3><span class="pill p-warn">Falta confirmar medidas</span></div>
+    <p class="q">Duda que responde: ¿entra en casa? ¿Qué trae? ¿Se pliega?</p>
+    <div class="copy"><div class="h1">Sized for little adventures</div><div class="h2">14 características · 32.3 × 21.7 × 25.6 · Adult assembly required. Tools not included. Trike does not fold.</div></div>
+    <ul class="why">
+      <li><span class="tag">Alexa for Shopping</span><span>Plegarlo es una de las dudas de los dos líderes. El nuestro no se pliega, y lo decimos con las medidas al lado para que decida con el dato. Menos devoluciones, menos reseñas de "no entra en el baúl".</span></li>
+      <li><span class="tag">Avatar</span><span>Los abuelos que regalan quieren ver todo lo que trae y la caja en la que llega. La lista de 14 es el resumen para quien llega hasta el final de la galería.</span></li>
+      <li><span class="tag">Competencia</span><span>Los competidores ponen grillas de 8 a 12 iconos en sus primeras imágenes. Nosotros dejamos el inventario completo para el final, cuando el comprador ya está decidiendo.</span></li>
+    </ul>
+    <div class="note client"><b>Falta confirmación del cliente</b>Medidas del triciclo armado (32.3 × 21.7 × 25.6) y en qué unidad van (pulgadas o centímetros).</div>
+    <div class="cm" data-slot="9"><h4>Comentarios sobre la imagen 9</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+  </div>
+</section>
+
+<section class="panel" id="competencia" data-comment-target>
+  <div class="eyebrow">Estrategia</div>
+  <h2 style="margin-top:6px">Cómo se compara con la competencia</h2>
+  <p style="margin-top:10px">Analizamos las galerías de 6 competidores (JMMD 8-in-1, JMMD 7-in-1, EOOWOY, Kinderkraft, Kinder King y RIDYEE) y el resumen de reseñas de 7. Esto es lo que hacen ellos y lo que hacemos nosotros.</p>
+  <div class="tw"><table class="cmp">
+    <tr><th>Tema</th><th>Cómo lo hacen ellos</th><th>Cómo lo hacemos nosotros</th></tr>
+    <tr><td><b>Que la manija del adulto maneje</b></td><td>Solo 3 de 6 lo muestran, tarde (Kinderkraft en el slot 5) o en términos técnicos ("60°", "clutch").</td><td>Slot 2, con la conexión manija-rueda de cerca: "Handle steers the front wheel".</td></tr>
+    <tr><td><b>Seguridad</b></td><td>La prometen ("safer", "if safety is your priority") o la listan con iconos.</td><td>Sello Safety-tested con el laboratorio y las normas (slot 2), arnés y freno en uso (slot 3).</td></tr>
+    <tr><td><b>Certificados en la galería</b></td><td>0 de 6. Dos los nombran solo en los bullets.</td><td>Somos los únicos que los muestran.</td></tr>
+    <tr><td><b>Modos ("7-in-1", "8-in-1")</b></td><td>5 de 6 los ponen en el slot 2 como un diagrama que hay que descifrar.</td><td>Solo 2 modos reales, con fotos, en el slot 4: Push or Pedal.</td></tr>
+    <tr><td><b>Comparativas</b></td><td>"Ours vs others" contra otras marcas, con frases que no pueden probar ("Thin, weak steel tubes").</td><td>Comparamos nuestro triciclo contra sí mismo: empujado por el adulto o pedaleado por el chico (slot 4). Sin atacar a nadie.</td></tr>
+    <tr><td><b>Edad y peso</b></td><td>Casi todos "18 meses a 5 años". Peso: solo uno (55 lb).</td><td>Ages 1–5 · Up to 66 lb, a la vista en el slot 2.</td></tr>
+    <tr><td><b>Asiento que gira</b></td><td>Diagramas con flechas de 360°.</td><td>Dos posiciones reales y lo que cambia para el chico (slot 5).</td></tr>
+    <tr><td><b>Funda lavable</b></td><td>Nadie lo muestra en imagen.</td><td>Slot 8, con la funda en la mano.</td></tr>
+    <tr><td><b>"All-terrain" / "any surface"</b></td><td>4 de 6 lo prometen.</td><td>No lo decimos: el manual indica superficies lisas.</td></tr>
+    <tr><td><b>Plegado</b></td><td>3 lo muestran en el baúl del auto.</td><td>El nuestro no se pliega y lo decimos claro, con medidas (slot 9).</td></tr>
+    <tr><td><b>Chico con casco y adulto cerca</b></td><td>Varios muestran chicos sin casco, solos o cerca de la calle.</td><td>Casco siempre y adulto siempre cerca, en todas las escenas.</td></tr>
+    <tr><td><b>Identidad de marca</b></td><td>JMMD y EOOWOY tienen literalmente la misma galería.</td><td>Sistema propio de megababy: colores del Brand Guide, tipografía redondeada, luz natural.</td></tr>
+  </table></div>
+  <h3 style="margin:22px 0 8px">Próximos pasos</h3>
+  <ul style="margin:0;padding-left:18px">
+    <li>Elegir la imagen principal (A, B o C).</li>
+    <li>Confirmar las medidas del triciclo armado (imagen 9).</li>
+    <li>Sumar sus comentarios sobre cada imagen.</li>
+    <li>Exportar las 9 imágenes finales a 2000 px para Amazon.</li>
+    <li>Seguir con título, bullets, A+ y preguntas y respuestas para Alexa.</li>
+  </ul>
+  <div class="cm" data-slot="general"><h4>Comentarios sobre esta sección</h4><ul class="cm-list" aria-live="polite"><li class="cm-empty">Todavía no hay comentarios.</li></ul><form class="cm-form"><label>Tu nombre<input name="name" maxlength="80" required autocomplete="name"></label><label>Comentario<textarea name="text" maxlength="2000" rows="3" required></textarea></label><button type="submit">Enviar comentario</button><span class="cm-status" role="status"></span></form></div>
+</section>
+
+<footer>Fuentes: manual del triciclo, listing checklist de Mega Baby, respuestas del proveedor, certificado CPC y reporte de laboratorio TQT3253D06E, galerías de 6 competidores, resumen público de reseñas de 7 competidores y respuestas de Alexa for Shopping sobre JMMD 8-in-1 y EOOWOY. Preparado por Dana Kaplansky.</footer>
+</div>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwfjoLzAazP9RnXY6IR0_ZzFcAvO_oHE1EvJglN7S2mSpImPRtkM-MK3nWGvw11EFC6mw/exec";
+const NAME_KEY = 'mb-comment-author';
+function fmt(iso){ try { return new Date(iso).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } }
+function render(rows){
+  document.querySelectorAll('.cm').forEach(box => {
+    const list = box.querySelector('.cm-list');
+    const mine = rows.filter(r => r.slot === box.dataset.slot);
+    list.textContent = '';
+    if (!mine.length) { const li = document.createElement('li'); li.className='cm-empty'; li.textContent='Todavía no hay comentarios.'; list.appendChild(li); return; }
+    mine.forEach(r => {
+      const li = document.createElement('li');
+      const who = document.createElement('span'); who.className='who'; who.textContent = r.name;
+      const when = document.createElement('span'); when.className='when'; when.textContent = fmt(r.date);
+      const txt = document.createElement('div'); txt.className='txt'; txt.textContent = r.text;
+      li.append(who, when, txt); list.appendChild(li);
+    });
+  });
+}
+async function load(){
+  if (!ENDPOINT) return;
+  try { const res = await fetch(ENDPOINT, {cache:'no-store'}); render(await res.json()); } catch(e) {}
+}
+let saved = ''; try { saved = localStorage.getItem(NAME_KEY) || ''; } catch(e) {}
+document.querySelectorAll('.cm-form').forEach(form => {
+  if (saved) form.elements.name.value = saved;
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const status = form.querySelector('.cm-status');
+    const btn = form.querySelector('button');
+    const name = form.elements.name.value.trim(), text = form.elements.text.value.trim();
+    if (!name || !text) { status.textContent = 'Completá tu nombre y el comentario.'; return; }
+    if (!ENDPOINT) { status.textContent = 'Los comentarios todavía no están activos. Volvé a intentar en un rato.'; return; }
+    btn.disabled = true; status.textContent = 'Enviando...';
+    try {
+      await fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({slot: form.closest('.cm').dataset.slot, name, text})});
+      try { localStorage.setItem(NAME_KEY, name); } catch(e) {}
+      form.elements.text.value = '';
+      status.textContent = 'Comentario guardado.';
+      setTimeout(load, 1200);
+    } catch(e) {
+      status.textContent = 'No se pudo enviar. Revisá tu conexión y volvé a intentar; tu texto sigue acá.';
+    } finally { btn.disabled = false; }
+  });
+});
+load();
+</script></body></html>
